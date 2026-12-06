@@ -231,7 +231,7 @@ activateDialogLinks('[data-project]', gallery, link => {
   const name = link.querySelector('h3').textContent;
   activeGallery = galleries[link.dataset.project];
   galleryTitle.textContent = name;
-  inquiryLink.searchParams.set('text', `Merhaba, ${name} için güncel fiyat ve proje detayları hakkında bilgi almak istiyorum.`);
+  inquiryLink.searchParams.set('text', `Merhaba, ${name} için satıştaki daireleriniz hakkında bilgi alabilir miyim?`);
   projectInquiry.href = inquiryLink.href;
   renderGallery(0);
 });
