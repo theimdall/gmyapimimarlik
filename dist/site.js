@@ -150,10 +150,21 @@ const galleries = {
     ['kose-yapi', 'Açık renk cephe ve koyu köşe balkonları'],
     ['kose-yapi-2', 'Köşe balkonlarının havadan yakın görünümü'],
     ['kose-yapi-3', 'Yapının sokakla buluştuğu ön cephe']
+  ],
+  'mert-bey': [
+    ['mert-bey-render', 'Mert Bey Konağı’nın mimari görseli'],
+    ['mert-bey', 'Mert Bey Konağı’nın sokaktan görünümü'],
+    ['mert-bey-2', 'Cephe ve cam balkonların yakın görünümü']
+  ],
+  asya: [
+    ['asya-render', 'Asya Apartmanı’nın mimari görseli'],
+    ['asya-on-cephe', 'Asya Apartmanı’nın giriş cephesi'],
+    ['asya-cephe', 'Asya Apartmanı’nın başka bir açıdan çekilen cephe fotoğrafı']
   ]
 };
 
 const gallery = document.querySelector('#gallery-dialog');
+const galleryTitle = gallery.querySelector('#gallery-title');
 const galleryImage = gallery.querySelector('[data-gallery-image]');
 const galleryCaption = gallery.querySelector('[data-gallery-caption]');
 const galleryCount = gallery.querySelector('[data-gallery-count]');
@@ -189,12 +200,12 @@ function activateDialogLinks(selector, dialog, beforeOpen, afterOpen) {
   if (typeof dialog.showModal !== 'function') return;
 
   let opener;
-  document.querySelectorAll(selector).forEach((link, index) => {
+  document.querySelectorAll(selector).forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
-      beforeOpen?.(link, index);
+      beforeOpen?.(link);
       dialog.showModal();
       scheduleRotation();
       afterOpen?.();
@@ -216,9 +227,11 @@ function activateDialogLinks(selector, dialog, beforeOpen, afterOpen) {
   });
 }
 
-activateDialogLinks('[data-project]', gallery, (link, index) => {
+activateDialogLinks('[data-project]', gallery, link => {
+  const name = link.querySelector('h3').textContent;
   activeGallery = galleries[link.dataset.project];
-  inquiryLink.searchParams.set('text', `Merhaba, GM Yapı web sitesindeki ${index + 1}. projenin güncel fiyatı ve detayları hakkında bilgi almak istiyorum.`);
+  galleryTitle.textContent = name;
+  inquiryLink.searchParams.set('text', `Merhaba, ${name} için güncel fiyat ve proje detayları hakkında bilgi almak istiyorum.`);
   projectInquiry.href = inquiryLink.href;
   renderGallery(0);
 });
